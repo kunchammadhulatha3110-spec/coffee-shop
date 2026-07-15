@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ember & Oak — Small-batch coffee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= CUSTOMER VIEW ================= -->
+<div id="customerView" class="customer-view">
+  <header class="site">
+    <div class="wrap nav">
+      <div class="logo"><span class="mark"></span><span class="display">Ember &amp; Oak</span></div>
+      <nav class="navlinks">
+        <a href="#menu">Menu</a>
+        <a href="#about">Roastery</a>
+        <a href="#visit">Visit</a>
+      </nav>
+      <div class="navright">
+        <button class="staff-link" onclick="openTrackOrder()">Track order</button>
+        <button class="staff-link" onclick="goToAdmin()">Staff view</button>
+        <button class="cart-btn" onclick="openCart()">
+          Cart <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">Small-batch roastery · Hyderabad</div>
+        <h1>Coffee, brewed to the <em>degree</em> it deserves.</h1>
+        <p class="lede">We roast in twelve-kilo batches, chart every curve, and brew each cup to match its roast profile. Order ahead and skip the line — your cup starts the moment we see it.</p>
+        <div class="ctas">
+          <button class="btn-primary" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Order for pickup</button>
+          <a class="btn-ghost" href="#about" style="text-decoration:none;display:inline-flex;align-items:center;">Our roast process</a>
+        </div>
+      </div>
+      <div class="dial-wrap">
+        <svg width="260" height="260" viewBox="0 0 260 260" style="overflow:visible;">
+          <circle cx="130" cy="130" r="100" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+          <circle cx="130" cy="130" r="100" fill="none" stroke="var(--brass)" stroke-width="3"
+            stroke-dasharray="628" stroke-dashoffset="220" stroke-linecap="round" transform="rotate(-90 130 130)"/>
+          <circle cx="130" cy="130" r="72" fill="var(--bg-panel)" stroke="var(--line)"/>
+          <text x="130" y="122" text-anchor="middle" fill="var(--cream-dim)" font-size="11" font-family="Work Sans" letter-spacing="1">TODAY'S ROAST</text>
+          <text x="130" y="150" text-anchor="middle" fill="var(--brass-bright)" font-size="20" font-family="Fraunces">Medium</text>
+        </svg>
+        <div class="steam"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>The menu</h2>
+          <p>Every coffee is labeled by roast level — how long it sat in the drum shapes how it should be brewed.</p>
+        </div>
+        <div class="roast-key">
+          <span><span class="roast-dial"><span class="seg on"></span><span class="seg"></span><span class="seg"></span></span>Light</span>
+          <span><span class="roast-dial"><span class="seg on"></span><span class="seg on"></span><span class="seg"></span></span>Medium</span>
+          <span><span class="roast-dial"><span class="seg on"></span><span class="seg on"></span><span class="seg on"></span></span>Dark</span>
+        </div>
+      </div>
+
+      <div class="menu-search">
+        <input id="menuSearch" type="text" placeholder="Search the menu — e.g. cold brew, croissant..." oninput="onSearch()">
+      </div>
+      <div class="menu-tabs" id="menuTabs"></div>
+      <div class="menu-grid" id="menuGrid"></div>
+      <p id="noResults" class="no-results" style="display:none;">No items match your search. Try a different word.</p>
+    </div>
+  </section>
+
+  <div class="about" id="about">
+    <div class="wrap">
+      <div class="stat"><h3>12kg</h3><p>Roasted per batch, logged and charted for repeatability</p></div>
+      <div class="stat"><h3>18hr</h3><p>Steep time on our cold brew, no shortcuts</p></div>
+      <div class="stat"><h3>6</h3><p>Origins on rotation this season</p></div>
+    </div>
+  </div>
+
+  <section id="visit">
+    <div class="wrap">
+      <div class="section-head" style="border-bottom:none;">
+        <div>
+          <h2>Visit the roastery</h2>
+          <p>Order ahead here and we'll have it ready — no app download, no account needed.</p>
+        </div>
+      </div>
+      <div style="color:var(--cream-dim);font-size:14.5px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;">
+        <div><strong style="color:var(--cream);">Hours</strong><br>Mon–Sat, 7:30am – 7pm<br>Sun, 8am – 4pm</div>
+        <div><strong style="color:var(--cream);">Location</strong><br>Road No. 12, Banjara Hills<br>Hyderabad, Telangana</div>
+        <div><strong style="color:var(--cream);">Pickup time</strong><br>Ready in roughly 10–15 minutes<br>from order confirmation</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Ember &amp; Oak Coffee Roasters</span>
+      <span>Orders placed here are prepared fresh — nothing is pre-made.</span>
+    </div>
+  </footer>
+</div>
+
+<!-- ================= ADMIN VIEW ================= -->
+<div id="adminView" class="admin-view">
+  <div class="admin-bar">STAFF VIEW — live order queue. This is where every order placed on the site shows up.</div>
+  <header class="site">
+    <div class="wrap nav">
+      <div class="logo"><span class="mark"></span><span class="display">Ember &amp; Oak — Order Queue</span></div>
+      <button class="staff-link" onclick="goToCustomer()">← Back to customer site</button>
+    </div>
+  </header>
+  <div class="admin-wrap">
+    <div class="admin-head">
+      <div>
+        <h2 style="margin:0;" class="display">Today's orders</h2>
+        <p style="color:var(--cream-dim);font-size:13.5px;margin:6px 0 0;">Advance each order as it's made. Customers see this status update in real time on their confirmation screen.</p>
+      </div>
+      <button class="btn-ghost" onclick="exportOrdersCSV()">Export CSV</button>
+    </div>
+    <div class="stats-bar" id="statsBar"></div>
+    <div class="admin-panels">
+      <div class="admin-panel-box">
+        <h4>Top sellers today</h4>
+        <div id="topSellers"></div>
+      </div>
+      <div class="admin-panel-box">
+        <h4>Orders by hour</h4>
+        <div id="peakHours"></div>
+      </div>
+      <div class="admin-panel-box">
+        <h4>Inventory</h4>
+        <div id="inventoryList"></div>
+      </div>
+    </div>
+    <div class="admin-filters" id="adminFilters"></div>
+    <div id="adminOrders"></div>
+  </div>
+</div>
+
+<!-- ================= CART DRAWER ================= -->
+<div class="overlay" id="overlay" onclick="closeAllDrawers()"></div>
+
+<div class="drawer" id="cartDrawer">
+  <div class="drawer-head">
+    <h3>Your cart</h3>
+    <button class="close-x" onclick="closeAllDrawers()">×</button>
+  </div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot" id="cartFoot"></div>
+</div>
+
+<div class="drawer" id="checkoutDrawer">
+  <div class="drawer-head">
+    <h3>Checkout</h3>
+    <button class="close-x" onclick="closeAllDrawers()">×</button>
+  </div>
+  <div class="drawer-body">
+    <div class="fulfill-toggle">
+      <button id="pickupBtn" class="active" onclick="setFulfillment('pickup')">Pickup</button>
+      <button id="deliveryBtn" onclick="setFulfillment('delivery')">Delivery</button>
+      <button id="dineinBtn" onclick="setFulfillment('dinein')">Dine-in</button>
+    </div>
+    <p id="waitEstimate" class="wait-estimate"></p>
+    <div class="field"><label>Name</label><input id="custName" type="text" placeholder="Your name"></div>
+    <div class="field"><label>Phone</label><input id="custPhone" type="tel" placeholder="10-digit mobile number"></div>
+    <div class="field" id="addressField" style="display:none;">
+      <label>Delivery address</label>
+      <textarea id="custAddress" rows="2" placeholder="Flat, street, area"></textarea>
+    </div>
+    <div class="field" id="tableField" style="display:none;">
+      <label>Table number</label>
+      <input id="custTable" type="text" placeholder="e.g. Table 4">
+    </div>
+    <div class="field"><label>Notes for the barista (optional)</label><input id="custNotes" type="text" placeholder="e.g. oat milk, less sugar"></div>
+    <div class="field promo-field">
+      <label>Promo code (optional)</label>
+      <div class="promo-row">
+        <input id="promoCode" type="text" placeholder="Try EMBER10">
+        <button type="button" class="promo-apply" onclick="applyPromo()">Apply</button>
+      </div>
+      <p id="promoMsg" class="promo-msg"></p>
+    </div>
+    <div class="row"><span>Items</span><span id="checkoutItemCount">0</span></div>
+    <div class="row" id="discountRow" style="display:none;"><span>Discount</span><span id="discountAmt">−₹0</span></div>
+    <div class="row total"><span>Total</span><span id="checkoutTotal">₹0</span></div>
+  </div>
+  <div class="drawer-foot">
+    <button class="btn-primary" style="width:100%;" onclick="placeOrder()">Place order</button>
+  </div>
+</div>
+
+<div class="drawer" id="confirmDrawer">
+  <div class="drawer-head">
+    <h3>Order status</h3>
+    <button class="close-x" onclick="closeAllDrawers()">×</button>
+  </div>
+  <div class="drawer-body confirm-wrap" id="confirmBody"></div>
+  <div class="drawer-foot">
+    <button class="btn-ghost" style="width:100%;" onclick="startNewOrder()">Start a new order</button>
+  </div>
+</div>
+
+<div class="drawer" id="trackDrawer">
+  <div class="drawer-head">
+    <h3>Track your order</h3>
+    <button class="close-x" onclick="closeAllDrawers()">×</button>
+  </div>
+  <div class="drawer-body">
+    <div class="field">
+      <label>Phone number used at checkout</label>
+      <div class="promo-row">
+        <input id="trackPhone" type="tel" placeholder="10-digit mobile number">
+        <button type="button" class="promo-apply" onclick="lookupOrders()">Find</button>
+      </div>
+    </div>
+    <div id="trackResults"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modalOverlay" onclick="closeCustomize()"></div>
+<div class="modal-box" id="customizeModal">
+  <div class="drawer-head">
+    <h3 id="customizeName">Item</h3>
+    <button class="close-x" onclick="closeCustomize()">×</button>
+  </div>
+  <div class="modal-body">
+    <p id="customizeDesc" class="modal-desc"></p>
+    <div class="field">
+      <label>Size</label>
+      <div class="option-group" id="customizeSizes"></div>
+    </div>
+    <div class="field" id="customizeMilkWrap">
+      <label>Milk</label>
+      <div class="option-group" id="customizeMilk"></div>
+    </div>
+  </div>
+  <div class="drawer-foot modal-foot">
+    <span class="modal-price" id="customizePrice">₹0</span>
+    <button class="btn-primary" onclick="confirmCustomize()">Add to cart</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
